@@ -1,0 +1,13 @@
+ultralytics
+torch
+torchvision
+opencv-python
+flask
+numpy
+pillow
+matplotlib
+pandas
+pyyaml
+scipy
+tqdm
+google-generativeai
