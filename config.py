@@ -1,4 +1,5 @@
 import os
+import secrets
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
@@ -11,7 +12,7 @@ CONFIDENCE_THRESHOLD = 0.5
 IOU_THRESHOLD = 0.45
 MAX_CONTENT_LENGTH = 16 * 1024 * 1024
 
-SECRET_KEY = "weapon_detection_secret_key_2024"
+SECRET_KEY = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 
 CLASS_NAMES = ["gun", "knife", "rifle", "shotgun"]
 COLORS = {
@@ -22,11 +23,9 @@ COLORS = {
 }
 
 GEMINI_API_KEYS = [
-    "AIzaSyAk5pDrn-SlxcUY26kB_ggjDD-54swvHx4",  # API Key 1
-    "AIzaSyB_5nDQInbjxZB6CJ01FvBTYUlM_4ahUOw",  # API Key 2 — replace with different key # after changing the api key kindly press ctrl + s
-    "AIzaSyB_5nDQInbjxZB6CJ01FvBTYUlM_4ahUOw",  # API Key 3 — replace with different key
-    "AIzaSyB_5nDQInbjxZB6CJ01FvBTYUlM_4ahUOw",  # API Key 4 — replace with different key
-    "AIzaSyB_5nDQInbjxZB6CJ01FvBTYUlM_4ahUOw",  # API Key 5 — replace with different key
+    key.strip()
+    for key in os.environ.get("GEMINI_API_KEYS", os.environ.get("GEMINI_API_KEY", "")).split(",")
+    if key.strip()
 ]
 
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
