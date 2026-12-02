@@ -15,7 +15,7 @@ def _configure_client():
     """Configure Gemini with the current API key. Returns model or None if all exhausted."""
     global _current_key_index
     if _current_key_index >= len(GEMINI_API_KEYS):
-        print("\n[ANALYSIS] ALL 5 API KEYS EXHAUSTED. Please update your API keys in config.py.\n")
+        print("\n[ANALYSIS] No Gemini API key is available. Configure GEMINI_API_KEY or GEMINI_API_KEYS in the environment.\n")
         return None
     genai.configure(api_key=GEMINI_API_KEYS[_current_key_index])
     return genai.GenerativeModel(GEMINI_MODEL)
@@ -26,7 +26,7 @@ def _rotate_key():
     global _current_key_index
     _current_key_index += 1
     if _current_key_index >= len(GEMINI_API_KEYS):
-        print("\n[ANALYSIS] ALL 5 API KEYS EXHAUSTED. Please update your API keys in config.py.\n")
+        print("\n[ANALYSIS] No Gemini API key is available. Configure GEMINI_API_KEY or GEMINI_API_KEYS in the environment.\n")
         return False
     print(f"[ANALYSIS] Rotating to API Key {_current_key_index + 1}/{len(GEMINI_API_KEYS)}")
     return True
@@ -65,7 +65,7 @@ def _call_gemini_with_image(prompt, image_bytes):
                 print(f"[ANALYSIS] Error calling API: {e}")
                 return None
 
-    print("\n[ANALYSIS] ALL 5 API KEYS EXHAUSTED. Please update your API keys in config.py.\n")
+    print("\n[ANALYSIS] No Gemini API key is available. Configure GEMINI_API_KEY or GEMINI_API_KEYS in the environment.\n")
     return None
 
 
