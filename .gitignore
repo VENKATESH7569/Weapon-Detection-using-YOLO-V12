@@ -1,0 +1,14 @@
+# Local Python environments and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+# Local credentials
+.env
+.env.*
+!.env.example
+# OS files
+.DS_Store
+Thumbs.db
